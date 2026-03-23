@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Wavoip - DataCrazy CRM",
+  "version": "1.0",
+  "description": "Injeta o Wavoip Webphone no DataCrazy CRM automaticamente.",
+  "permissions": ["scripting", "storage", "tabs"],
+  "host_permissions": [
+    "https://crm.datacrazy.io/*",
+    "https://cdn.jsdelivr.net/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icon.png"
+    }
+  },
+  "icons": {
+    "48": "icon.png"
+  }
+}
