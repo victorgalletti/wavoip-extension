@@ -19,14 +19,14 @@ async function injectWavoip(tabId) {
     return;
   }
 
-  // Busca token salvo
-  const { deviceToken } = await chrome.storage.local.get('deviceToken');
+  // Busca tokens salvos (array)
+  const { deviceTokens } = await chrome.storage.local.get('deviceTokens');
 
   // Injeta SDK inline no contexto principal da página (bypassa CSP)
   await chrome.scripting.executeScript({
     target: { tabId },
     world: 'MAIN',
-    func: (code, token) => {
+    func: (code, tokens) => {
       if (window.__wavoipInjected) return;
       window.__wavoipInjected = true;
 
@@ -41,9 +41,9 @@ async function injectWavoip(tabId) {
       }).then(() => {
         console.log('[Wavoip] Webphone pronto ✅');
 
-        if (token) {
-          window.wavoip.device.add(token, true);
-          console.log('[Wavoip] Device token aplicado ✅');
+        if (tokens && tokens.length > 0) {
+          tokens.forEach(t => window.wavoip.device.add(t, true));
+          console.log(`[Wavoip] ${tokens.length} token(s) aplicado(s) ✅`);
         }
 
         // ── Auto-preenche o discador com o telefone do contato aberto ──
@@ -91,7 +91,7 @@ async function injectWavoip(tabId) {
 
       }).catch(err => console.error('[Wavoip] Erro no render:', err));
     },
-    args: [sdkCode, deviceToken || null],
+    args: [sdkCode, deviceTokens || []],
   });
 }
 

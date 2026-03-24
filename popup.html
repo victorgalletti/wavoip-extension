@@ -77,52 +77,90 @@
       color: #64748b;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    .token-card label {
+    .token-list {
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .token-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 6px 8px;
+    }
+
+    .token-item span {
+      flex: 1;
       font-size: 11px;
+      font-family: 'Courier New', monospace;
       color: #94a3b8;
-      display: block;
-      margin-bottom: 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    .token-card input {
-      width: 100%;
+    .token-item button {
+      background: none;
+      border: none;
+      color: #475569;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      padding: 0 2px;
+      flex-shrink: 0;
+    }
+    .token-item button:hover { color: #f87171; }
+
+    .empty-msg {
+      font-size: 11px;
+      color: #475569;
+      text-align: center;
+      padding: 6px 0;
+    }
+
+    .add-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .add-row input {
+      flex: 1;
       background: #0f172a;
       border: 1px solid #334155;
       border-radius: 6px;
       padding: 7px 10px;
-      font-size: 12px;
+      font-size: 11px;
       color: #f1f5f9;
       outline: none;
       font-family: 'Courier New', monospace;
-      margin-bottom: 8px;
     }
+    .add-row input:focus { border-color: #22c55e; }
 
-    .token-card input:focus {
-      border-color: #22c55e;
-    }
-
-    .btn {
-      width: 100%;
-      padding: 8px;
+    .add-row button {
+      padding: 7px 12px;
       background: linear-gradient(135deg, #22c55e, #16a34a);
       color: white;
       border: none;
       border-radius: 6px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
-
-    .btn:hover { opacity: 0.9; }
+    .add-row button:hover { opacity: 0.9; }
 
     .msg {
       margin-top: 8px;
       font-size: 11px;
       text-align: center;
-      color: #22c55e;
       min-height: 16px;
     }
 
@@ -156,33 +194,17 @@
   </div>
 
   <div class="token-card">
-    <h3>Device Token</h3>
-    <label>Cole o token do painel app.wavoip.com:</label>
-    <input type="text" id="tokenInput" placeholder="seu-device-token-aqui" />
-    <button class="btn" id="saveBtn">Salvar Token</button>
+    <h3>Device Tokens</h3>
+    <div class="token-list" id="tokenList"></div>
+    <div class="add-row">
+      <input type="text" id="tokenInput" placeholder="cole o token aqui" />
+      <button id="addBtn">+</button>
+    </div>
     <div class="msg" id="msg"></div>
   </div>
 
   <div class="footer">wavoip webphone · injector v1.0</div>
 
-  <script>
-    const input = document.getElementById('tokenInput');
-    const msg   = document.getElementById('msg');
-
-    // Carrega token salvo
-    chrome.storage.local.get('deviceToken', ({ deviceToken }) => {
-      if (deviceToken) input.value = deviceToken;
-    });
-
-    document.getElementById('saveBtn').addEventListener('click', () => {
-      const token = input.value.trim();
-      if (!token) { msg.textContent = 'Token não pode estar vazio.'; msg.style.color = '#f87171'; return; }
-
-      chrome.storage.local.set({ deviceToken: token }, () => {
-        msg.textContent = 'Token salvo! Recarregue o CRM.';
-        msg.style.color = '#22c55e';
-      });
-    });
-  </script>
+  <script src="popup.js"></script>
 </body>
 </html>
